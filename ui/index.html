@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>探索VPN</title>
+<link rel="stylesheet" href="style.css" />
+<meta name="theme-color" content="#070a12" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <div class="brand-name">探索VPN</div>
+        <div class="brand-sub" id="brandSub">正在连接内核…</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnRefresh" title="刷新">⟳</button>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="ring" id="ring">
+          <div class="ring-inner">
+            <div class="hero-state" id="heroState">未连接</div>
+            <div class="hero-node" id="heroNode">稳定优先（自动）</div>
+            <div class="hero-delay" id="heroDelay">—</div>
+          </div>
+        </div>
+                <div class="pool-switch" id="poolSwitch">
+          <button class="pool-btn" data-pool="cn">国内</button>
+          <button class="pool-btn active" data-pool="intl">海外</button>
+        </div>        <button class="connect-btn" id="btnConnect">连接</button>
+      </div>
+
+      <div class="speed-row">
+        <div class="speed-card">
+          <div class="speed-label">↓ 下载</div>
+          <div class="speed-value" id="downSpeed">0 B/s</div>
+          <div class="speed-total" id="downTotal">累计 0 B</div>
+        </div>
+        <div class="speed-card">
+          <div class="speed-label">↑ 上传</div>
+          <div class="speed-value" id="upSpeed">0 B/s</div>
+          <div class="speed-total" id="upTotal">累计 0 B</div>
+        </div>
+      </div>
+
+      <div class="card quick">
+        <div class="row">
+          <div>
+            <div class="row-title">当前节点</div>
+            <div class="row-sub" id="curNode">稳定优先</div>
+          </div>
+          <button class="ghost-btn" id="btnAuto">自动</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">精选节点</div>
+            <div class="row-sub" id="bestInfo">每 2 小时自动刷新</div>
+          </div>
+          <div class="node-delay" id="bestCount">—</div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">系统代理</div>
+            <div class="row-sub">开启后浏览器等应用走本地代理</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swProxy" /><span></span></label>
+        </div>
+      </div>
+
+      <div class="card mini-stats">
+        <div><b id="statNodes">0</b><span>节点</span></div>
+        <div><b id="statAlive">0</b><span>存活</span></div>
+        <div><b id="statDomestic">0</b><span>国内</span></div>
+        <div><b id="statDomesticFast">—</b><span>国内最快</span></div>
+        <div><b id="statFast">—</b><span>最快</span></div>
+      </div>
+    </section>
+
+    <!-- 节点 -->
+    <section class="page" id="page-nodes">
+      <div class="toolbar">
+        <input id="search" class="search" placeholder="搜索国家 / 名称 / 类型" />
+        <button class="ghost-btn" id="btnUpdate">更新订阅</button>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="stable">稳定</button>
+        <button class="chip" data-filter="cn">国内</button>
+        <button class="chip" data-filter="intl">国外</button>
+        <button class="chip" data-filter="ultra">极速 &lt;100ms</button>
+        <button class="chip" data-filter="fast">低延迟 &lt;300ms</button>
+        <button class="chip" data-filter="hk">香港</button>
+        <button class="chip" data-filter="jp">日本</button>
+        <button class="chip" data-filter="sg">新加坡</button>
+        <button class="chip" data-filter="us">美国</button>
+      </div>
+      <div class="list" id="nodeList"></div>
+      <div class="list-foot" id="listFoot"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="page" id="page-settings">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="row-title">自动更新订阅</div>
+            <div class="row-sub">定时从 GitHub 抓取最新免费节点</div>
+          </div>
+          <select id="selInterval" class="select">
+            <option value="1">每 1 小时</option>
+            <option value="2">每 2 小时</option>
+            <option value="4">每 4 小时</option>
+            <option value="8">每 8 小时</option>
+          </select>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">测速地址</div>
+            <div class="row-sub">用于延迟测试与自动切换</div>
+          </div>
+        </div>
+        <input id="inpTestUrl" class="input" value="https://www.gstatic.com/generate_204" />
+        <div class="row">
+          <div>
+            <div class="row-title">启动时自动连接</div>
+            <div class="row-sub">打开软件后自动开启系统代理</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swAuto" /><span></span></label>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">开机自启</div>
+            <div class="row-sub">登录 Windows 后自动在后台启动</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swLaunch" /><span></span></label>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">本地混合端口</div>
+            <div class="row-sub" id="portInfo">7890（HTTP / SOCKS5）</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="card-title">订阅源</div>
+        <div class="src-list" id="srcList"></div>
+        <div class="hint">全部来自 GitHub 公开仓库，自动去重并按延迟排序。</div>
+      </div>
+
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="row-title">测速与排序</div>
+            <div class="row-sub" id="testInfo">尚未测速</div>
+          </div>
+          <button class="ghost-btn" id="btnTest">立即测速</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" id="page-me">
+      <div class="card profile">
+        <div class="avatar">探</div>
+        <div>
+          <div class="row-title">探索VPN 免费版</div>
+          <div class="row-sub">原创新版 · 节点来自公开订阅</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kv"><span>版本</span><b id="verText">1.0.0</b></div>
+        <div class="kv"><span>内核</span><b>mihomo 1.19.34</b></div>
+        <div class="kv"><span>节点总数</span><b id="meNodes">0</b></div>
+        <div class="kv"><span>最近更新</span><b id="meUpdate">—</b></div>
+        <div class="kv"><span>数据目录</span><b>data/</b></div>
+      </div>
+
+      <div class="card">
+        <button class="wide-btn" id="btnLog">查看内核日志</button>
+        <button class="wide-btn danger" id="btnQuit">退出程序</button>
+      </div>
+      <pre class="log" id="logBox" hidden></pre>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-page="home"><span>⌂</span>首页</button>
+    <button class="tab" data-page="nodes"><span>☰</span>节点</button>
+    <button class="tab" data-page="settings"><span>⚙</span>设置</button>
+    <button class="tab" data-page="me"><span>◍</span>我的</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

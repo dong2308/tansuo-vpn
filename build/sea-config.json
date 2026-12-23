@@ -1,0 +1,14 @@
+{
+  "main": "build/bundle.js",
+  "output": "build/sea-prep.blob",
+  "disableExperimentalSEAWarning": true,
+  "useSnapshot": false,
+  "assets": {
+    "ui/index.html": "ui/index.html",
+    "ui/style.css": "ui/style.css",
+    "ui/app.js": "ui/app.js",
+    "ui/bg.jpg": "ui/bg.jpg",
+    "ui/icon-192.png": "ui/icon-192.png",
+    "core/mihomo.exe": "core/mihomo.exe"
+  }
+}
