@@ -58,7 +58,7 @@
 
 ### 获取
 
-- **推荐**：前往 [Releases](https://github.com/dong2308/tansuo-vpn/releases/latest) 下载 `探索VPN.exe`（约 155 MB）。
+- **推荐**：前往 [Releases](https://github.com/dong2308/tansuo-vpn/releases/latest) 下载 `TansuoVPN-1.1.9.exe`（约 155 MB）。GitHub 附件不支持中文文件名，下载后可重命名为 `探索VPN.exe`；程序内部的产品名、窗口标题与图标均为「探索VPN」。
 - 或从源码构建，见[从源码运行与构建](#-从源码运行与构建)。
 
 ### 运行
